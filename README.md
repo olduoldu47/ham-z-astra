@@ -1,5 +1,4 @@
-# ham-z-astra
-Yapıok işte
+#samir
 # Type-C Mobil Hata Giderme — Çok Ajanlı Pipeline
 
 ## Temel Kurallar
