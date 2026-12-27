@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Type-C Ajan Kontrol</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    textarea { width: 100%; border-radius: 8px; padding: 10px; background: #1e293b; color: #fff; border: 1px solid #334155; }
+    button { margin-top: 10px; padding: 10px 16px; border-radius: 8px; border: 0; cursor: pointer; font-weight: 600; }
+    .primary { background: #2563eb; color: #fff; }
+    .approve { background: #16a34a; color: #fff; margin-left: 8px; }
+    .reject { background: #dc2626; color: #fff; margin-left: 8px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-top: 12px; }
+    .gate { background: #451a03; border-color: #b45309; color: #fde68a; }
+    .muted { color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Telefon Sorun Bildirimi (Type-C Pipeline)</h2>
+  <p class="muted">Kural: Önce sorunu yazmalısın. Sorun söylenmeden hiçbir ajan devreye girmez.</p>
+
+  <textarea id="issue" rows="4" placeholder="Örn: Type-C bağlı ama bilgisayar telefonu görmüyor, logcat boş"></textarea>
+  <button id="send" class="primary">Sorunu Gönder</button>
+
+  <div id="statusBox" class="card gate">Durum: <strong>WAITING_FOR_ISSUE</strong> — Sorun bekleniyor.</div>
+  <div id="agents"></div>
+  <div id="approvalBox" style="display:none;" class="card">
+    <strong>3. Ajan Onayı Gerekli:</strong> PC köprüsüne komut gönderilsin mi?
+    <div style="margin-top:8px;">
+      <button id="approveBtn" class="approve">Onayla ve Uygula</button>
+      <button id="rejectBtn" class="reject">İptal Et</button>
+    </div>
+  </div>
+
+  <script>
+    const statusBox = document.getElementById("statusBox");
+    const agentsEl = document.getElementById("agents");
+    const approvalBox = document.getElementById("approvalBox");
+    let currentPipeline = null;
+
+    function renderAgents(pipeline) {
+      agentsEl.innerHTML = pipeline.map(a => `
+        <div class="card">
+          <strong>Ajan ${a.agent} — ${a.role}</strong>
+          <div class="muted" style="margin-top:4px;">${a.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("send").onclick = () => {
+      const issue = document.getElementById("issue").value.trim();
+      approvalBox.style.display = "none";
+
+      if (!issue) {
+        statusBox.className = "card gate";
+        statusBox.innerHTML = "Durum: <strong>WAITING_FOR_ISSUE</strong> — Sorun girilmediği için ajanlar başlatılmadı.";
+        agentsEl.innerHTML = "";
+        return;
+      }
+
+      statusBox.className = "card";
+      statusBox.innerHTML = "Durum: <strong>PENDING_APPROVAL</strong> — 1→2→3→4 taslağı hazır.";
+
+      currentPipeline = [
+        { agent: 1, role: "Teşhis", detail: `İstemci beyanı alındı: "${issue}". Kök neden için Type-C/ADB logu bekleniyor.` },
+        { agent: 2, role: "Çözüm & Plan", detail: "Önerilen kontrol: adb devices, kablo/port testi, geri alma (rollback) kaydı." },
+        { agent: 3, role: "Uygulama", detail: "Onay bekliyor (güvenlik kuralı gereği onaysız komut çalışmaz)." },
+        { agent: 4, role: "Kontrol & Döngü", detail: "Uygulama sonrası log doğrulanacak; hata sürerse 1. veya 2. ajana geri dönecek." }
+      ];
+      renderAgents(currentPipeline);
+      approvalBox.style.display = "block";
+    };
+
+    document.getElementById("approveBtn").onclick = () => {
+      if (!currentPipeline) return;
+      currentPipeline[2].detail = "Onaylandı: PC köprüsü için iş paketi kuyruğa alındı (yerel köprü çalıştırılmalı).";
+      currentPipeline[3].detail = "Kontrol sırası: Köprü çıktısı geldikten sonra doğrulama yapılacak.";
+      renderAgents(currentPipeline);
+      statusBox.innerHTML = "Durum: <strong>QUEUED_FOR_PC_BRIDGE</strong> — İş paketi hazır.";
+      approvalBox.style.display = "none";
+    };
+
+    document.getElementById("rejectBtn").onclick = () => {
+      statusBox.className = "card gate";
+      statusBox.innerHTML = "Durum: <strong>CANCELLED_BY_USER</strong> — 3. Ajan durduruldu.";
+      approvalBox.style.display = "none";
+    };
+  </script>
+</body>
+</html>
