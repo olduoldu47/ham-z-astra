@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>ham-z-astra — Güvenli Cihaz Kaydı ve Resmi Destek Rehberi</title>
+  <meta name="description" content="Cihaz marka, model ve sürüm notlarını güvenli şekilde kaydedin, hassas bilgileri otomatik maskeleyin ve doğrulanmış resmi/kayıtlı yardım bağlantılarına ulaşın." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f5c58'%3E%3Cpath d='M12 2L4 5.5v5.5c0 5.3 3.4 9.7 8 11 4.6-1.3 8-5.7 8-11V5.5L12 2z'/%3E%3Cpath d='M9.2 12l2 2 4-4.2' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Ana içeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" />
+            <path d="M9.5 12l1.8 1.8 3.7-3.8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ham-z-astra</span>
+          <span class="brand-sub">Cihaz Kaydı ve Resmi Destek Eşleştirme</span>
+        </div>
+      </div>
+
+      <div id="pipelineBadge" class="status-badge" data-state="WAITING_FOR_ISSUE" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="pipelineBadgeText">WAITING_FOR_ISSUE</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <section class="page-intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle">Cihaz Bilgisi ve Güvenli Destek Akışı</h1>
+        <p class="page-lead">
+          Cihazınızın marka, model, sistem ve sürüm notlarını yerel olarak kaydedin;
+          onay adımından sonra resmi üretici ve kendi kayıtlı destek bağlantılarını görüntüleyin.
+        </p>
+
+        <div class="scope-strip" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <div>
+            <strong>Güvenlik Sınırı:</strong> Bu sayfa bağlı cihaza yazılım yükleme (flash), bootloader müdahalesi, kilit sıfırlama veya bypass işlemi <strong>yapmaz</strong>.
+            Yalnızca yerel kayıt, hassas veri maskeleme ve doğrulanmış HTTPS yardım bağlantıları sunar.
+          </div>
+        </div>
+      </section>
+
+      <nav aria-label="Doğrulama adımları">
+        <ol class="flow-stepper" id="flowStepper">
+          <li class="flow-step is-active" data-step="1">
+            <span class="flow-step-num" aria-hidden="true">1</span>
+            <span>Cihaz &amp; Sürüm Notu</span>
+          </li>
+          <li class="flow-step" data-step="2">
+            <span class="flow-step-num" aria-hidden="true">2</span>
+            <span>Sorun &amp; Maskeleme</span>
+          </li>
+          <li class="flow-step" data-step="3">
+            <span class="flow-step-num" aria-hidden="true">3</span>
+            <span>Sorunu Onayla</span>
+          </li>
+          <li class="flow-step" data-step="4">
+            <span class="flow-step-num" aria-hidden="true">4</span>
+            <span>Resmi Rehber &amp; Kayıt</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="workspace-grid">
+        <!-- Sol Sütun: Cihaz ve Sorun Formu -->
+        <section class="panel" aria-labelledby="formHeading">
+          <div class="panel-header">
+            <div>
+              <h2 id="formHeading">Cihaz ve Sorun Kaydı</h2>
+              <p>Sorun açıkça tanımlanmadan ve onaylanmadan kayıt oluşturulmaz.</p>
+            </div>
+            <button type="button" id="newIssueBtn" class="btn btn-secondary btn-sm" hidden>Yeni Kayıt</button>
+          </div>
+
+          <div class="panel-body">
+            <form id="deviceForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="brand">
+                    <span>Marka <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <input
+                    id="brand"
+                    name="brand"
+                    type="text"
+                    list="brandSuggestions"
+                    maxlength="60"
+                    autocomplete="off"
+                    placeholder="Örn: Samsung, Apple"
+                    required
+                  />
+                  <datalist id="brandSuggestions"></datalist>
+                </div>
+
+                <div class="field">
+                  <label for="model">
+                    <span>Model <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <input
+                    id="model"
+                    name="model"
+                    type="text"
+                    maxlength="80"
+                    autocomplete="off"
+                    placeholder="Örn: Tab A9, iPad 9"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="osVersion">
+                    <span>Sistem / Sürüm</span>
+                    <span class="field-opt">İsteğe bağlı</span>
+                  </label>
+                  <input
+                    id="osVersion"
+                    name="osVersion"
+                    type="text"
+                    maxlength="80"
+                    autocomplete="off"
+                    placeholder="Örn: Android 14 / One UI 6.1"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="releaseNote">
+                    <span>Sürüm Notu / Derleme</span>
+                    <span class="field-opt">İsteğe bağlı</span>
+                  </label>
+                  <input
+                    id="releaseNote"
+                    name="releaseNote"
+                    type="text"
+                    maxlength="200"
+                    autocomplete="off"
+                    placeholder="Örn: Güvenlik yaması Eki 2026"
+                  />
+                </div>
+
+                <div class="field field-full">
+                  <label for="issue">
+                    <span>Sorun Türü <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <select id="issue" name="issue" required>
+                    <option value="">Sorun kategorisi seçin…</option>
+                  </select>
+                  <p id="issueCategoryDesc" class="field-hint">Seçilen kategoriye göre resmi ve kayıtlı destek bağlantıları eşleştirilir.</p>
+                </div>
+
+                <div class="field field-full">
+                  <label for="symptom">
+                    <span>Sorun Özeti ve Gözlem Notu <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <textarea
+                    id="symptom"
+                    name="symptom"
+                    maxlength="1000"
+                    placeholder="Belirtiyi kısaca yazın (ör. güncelleme sonrası Type-C kablosu yalnızca yavaş şarj ediyor). E-posta, IMEI, seri no veya token yazmayın; algılanırsa otomatik maskelenir."
+                    required
+                  ></textarea>
+                  <div class="field-meta-row">
+                    <p class="field-hint">Hassas veriler onay önizlemesinde otomatik maskelenir.</p>
+                    <span id="symptomCount" class="char-count">0 / 1000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-alerts" aria-live="polite">
+                <div id="validationAlert" class="callout callout-danger" role="alert" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  </svg>
+                  <span id="validationAlertText"></span>
+                </div>
+
+                <div id="redactionNotice" class="callout callout-warn" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                  </svg>
+                  <span id="redactionNoticeText"></span>
+                </div>
+
+                <div id="scopeNotice" class="callout callout-info" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span id="scopeNoticeText"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="resetFormBtn" class="btn btn-ghost">Formu Temizle</button>
+                <button type="submit" id="reviewIssueBtn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 12l2 2 4-4" />
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                  <span>Sorunu Onayla</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Sağ Sütun: Bekleme Durumu / Onaylanan Sonuç -->
+        <section class="panel" aria-labelledby="resultHeading">
+          <div class="panel-header">
+            <div>
+              <h2 id="resultHeading">Destek Eşleştirme ve Kayıt</h2>
+              <p id="resultSubheading">Onay bekleniyor — önce cihaz ve sorun bilgisini tamamlayın.</p>
+            </div>
+            <button type="button" id="rollbackBtn" class="btn btn-danger-ghost btn-sm" hidden>Kaydı Temizle</button>
+          </div>
+
+          <div class="panel-body">
+            <!-- Bekleme Görünümü -->
+            <div id="waitingState" class="empty-state">
+              <div class="info-box">
+                <h3>Onay Kapısı Kuralları</h3>
+                <ul class="checklist">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Açık sorun beyanı:</strong> Marka, model ve belirti eksikse akış beklemede kalır.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>İnsan onayı:</strong> Kayıt oluşturulmadan önce önizleme ve sahiplik/kapsam onayı istenir.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Gizlilik koruması:</strong> IMEI, seri no, telefon, e-posta ve token ifadeleri maskelenir.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Yalnızca resmi kaynaklar:</strong> Tüm dış bağlantılar HTTPS ve güvenlik doğrulamasından geçer.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="info-box">
+                <h3>Sürüm Notu Nerede Bulunur?</h3>
+                <p>
+                  Android cihazlarda <strong>Ayarlar → Telefon/Tablet hakkında → Yazılım bilgileri</strong> altından;
+                  iPhone/iPad cihazlarda <strong>Ayarlar → Genel → Hakkında</strong> menüsünden sürüm ve derleme bilgisini görebilirsiniz.
+                </p>
+              </div>
+
+              <div id="savedProfilesWaiting" class="saved-profiles" hidden>
+                <div class="info-box">
+                  <h3>Son Kayıtlı Cihazlar</h3>
+                  <ul id="savedProfilesListWaiting" class="profile-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onaylanan Kayıt Görünümü -->
+            <div id="confirmedState" hidden>
+              <div id="escalationBanner" class="callout callout-danger mb-md" role="alert" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>
+                  <strong>ESCALATE_TO_HUMAN:</strong> Bu kayıt için önerilen deneme sınırı (3) aşıldı.
+                  Tekrarlı işlem yapmak yerine aşağıdaki resmi üretici destek sayfasından yetkili servis desteği almanız önerilir.
+                </span>
+              </div>
+
+              <div class="confirmed-summary">
+                <div class="summary-top">
+                  <span id="confirmedIssueId" class="issue-id-tag">HZA-00000000-0000</span>
+                  <span id="confirmedAttempt" class="attempt-tag">Deneme 1 / 3</span>
+                </div>
+                <dl class="summary-grid">
+                  <div>
+                    <dt>Cihaz</dt>
+                    <dd id="confirmedDevice">—</dd>
+                  </div>
+                  <div>
+                    <dt>Sistem / Sürüm</dt>
+                    <dd id="confirmedOs" class="mono-value">—</dd>
+                  </div>
+                  <div>
+                    <dt>Sürüm Notu</dt>
+                    <dd id="confirmedReleaseNote">—</dd>
+                  </div>
+                  <div>
+                    <dt>Sorun Kategorisi</dt>
+                    <dd id="confirmedCategory">—</dd>
+                  </div>
+                  <div class="span-full">
+                    <dt>Maskelenmiş Sorun Özeti</dt>
+                    <dd id="confirmedSymptom">—</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="tabs" role="tablist" aria-label="Kayıt görünümü">
+                <button type="button" id="tabGuides" class="tab-btn" role="tab" aria-selected="true" aria-controls="panelGuides">
+                  Yardım Bağlantıları
+                </button>
+                <button type="button" id="tabJson" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelJson">
+                  Kayıt (JSON)
+                </button>
+                <button type="button" id="tabAudit" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelAudit">
+                  Denetim İzi
+                </button>
+              </div>
+
+              <!-- Sekme 1: Yardım Bağlantıları -->
+              <div id="panelGuides" role="tabpanel" aria-labelledby="tabGuides">
+                <div class="filter-row">
+                  <div class="chip-group" role="group" aria-label="Bağlantı filtresi">
+                    <button type="button" class="chip is-active" data-filter="all">Tümü</button>
+                    <button type="button" class="chip" data-filter="brand">Marka Eşleşen</button>
+                    <button type="button" class="chip" data-filter="official">Resmi Kaynak</button>
+                    <button type="button" class="chip" data-filter="custom">Kayıtlı</button>
+                  </div>
+                  <span id="guideCountLabel" class="char-count">0 bağlantı</span>
+                </div>
+                <ul id="guideList" class="guide-list"></ul>
+              </div>
+
+              <!-- Sekme 2: JSON Sözleşme Kaydı -->
+              <div id="panelJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+                <div class="btn-row mb-sm">
+                  <button type="button" id="copyJsonBtn" class="btn btn-secondary btn-sm">JSON Kopyala</button>
+                  <button type="button" id="downloadJsonBtn" class="btn btn-secondary btn-sm">JSON İndir</button>
+                </div>
+                <pre id="jsonOutput" class="json-box" tabindex="0"></pre>
+              </div>
+
+              <!-- Sekme 3: Denetim İzi -->
+              <div id="panelAudit" role="tabpanel" aria-labelledby="tabAudit" hidden>
+                <ul id="auditList" class="audit-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kayıtlı Yardım Bağlantıları Yönetimi -->
+      <section class="panel registry-section" aria-labelledby="registryHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="registryHeading">Kayıtlı Yardım Bağlantıları</h2>
+            <p>Kendi onayladığınız resmi HTTPS destek veya servis bağlantılarını yerel olarak ekleyip yönetin.</p>
+          </div>
+          <span id="customRegistryCount" class="attempt-tag">0 kayıt</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="registry-grid">
+            <form id="customGuideForm" novalidate>
+              <div class="custom-form-grid">
+                <div class="field field-full">
+                  <label for="guideTitle">
+                    <span>Bağlantı Başlığı <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <input id="guideTitle" type="text" maxlength="90" placeholder="Örn: Yetkili Servis Randevu Sayfası" required />
+                </div>
+
+                <div class="field field-full">
+                  <label for="guideUrl">
+                    <span>HTTPS Bağlantı Adresi <span class="field-req" aria-hidden="true">*</span></span>
+                  </label>
+                  <input id="guideUrl" type="url" maxlength="500" placeholder="https://support.ornek.com/yardim" required />
+                </div>
+
+                <div class="field">
+                  <label for="guideBrand">
+                    <span>Marka Etiketi</span>
+                    <span class="field-opt">İsteğe bağlı</span>
+                  </label>
+                  <input id="guideBrand" type="text" list="brandSuggestions" maxlength="60" placeholder="Örn: Xiaomi" />
+                </div>
+
+                <div class="field">
+                  <label for="guideCategory">
+                    <span>Sorun Kategorisi</span>
+                  </label>
+                  <select id="guideCategory">
+                    <option value="all">Tüm kategoriler</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label for="guideSummary">
+                    <span>Kısa Not</span>
+                    <span class="field-opt">İsteğe bağlı</span>
+                  </label>
+                  <input id="guideSummary" type="text" maxlength="180" placeholder="Örn: Garanti içi teknik servis sorgulama sayfası" />
+                </div>
+              </div>
+
+              <div id="customGuideError" class="callout callout-danger mt-sm" role="alert" hidden>
+                <span id="customGuideErrorText"></span>
+              </div>
+
+              <div class="btn-row mt-md">
+                <button type="submit" class="btn btn-secondary">Bağlantıyı Kaydet</button>
+              </div>
+            </form>
+
+            <div>
+              <ul id="customGuideList" class="guide-list"></ul>
+              <p id="customGuideEmpty" class="empty-note">Henüz özel kayıtlı yardım bağlantısı eklenmedi. Eklenen bağlantılar yalnızca HTTPS ise kabul edilir ve tarayıcınızda saklanır.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ham-z-astra — Yalnızca cihaz bilgi kaydı, maskeleme ve resmi destek rehberi</span>
+      <span>Veri saklama: <code>localStorage</code> (cihaz dışına gönderim yok)</span>
+    </div>
+  </footer>
+
+  <!-- HITL Onay Modalı: Sorunu Onayla Akışı -->
+  <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogDesc">
+    <form method="dialog" id="confirmDialogForm">
+      <div class="dialog-header">
+        <div>
+          <h2 id="confirmDialogTitle">Sorunu Onayla ve Kaydet</h2>
+          <p id="confirmDialogDesc">Kayıt oluşturulmadan önce maskelenmiş bilgileri ve kapsam onayını kontrol edin.</p>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="confirm-preview">
+          <dl class="summary-grid">
+            <div>
+              <dt>Marka / Model</dt>
+              <dd id="previewDevice">—</dd>
+            </div>
+            <div>
+              <dt>Sistem / Sürüm</dt>
+              <dd id="previewOs" class="mono-value">—</dd>
+            </div>
+            <div>
+              <dt>Sürüm Notu</dt>
+              <dd id="previewReleaseNote">—</dd>
+            </div>
+            <div>
+              <dt>Sorun Türü</dt>
+              <dd id="previewCategory">—</dd>
+            </div>
+            <div class="span-full">
+              <dt>Kaydedilecek Maskelenmiş Özet</dt>
+              <dd><div id="previewSymptom" class="redacted-preview-box"></div></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div id="previewRedactionAlert" class="callout callout-warn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+          <span id="previewRedactionText"></span>
+        </div>
+
+        <div class="callout callout-info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="previewActionScope">
+            Bu onay yalnızca yerel cihaz kaydı oluşturur ve <strong id="previewGuideCount">0</strong> resmi/kayıtlı yardım bağlantısını listeler.
+            Hiçbir yazılım yükleme veya kilit sıfırlama komutu çalıştırılmaz.
+          </span>
+        </div>
+
+        <label class="consent-label" for="consentCheckbox">
+          <input id="consentCheckbox" type="checkbox" />
+          <span>
+            Cihazın yasal sahibi veya yetkilisi olduğumu, yalnızca resmi destek yönlendirmesi ve yerel kayıt yapılacağını onaylıyorum.
+          </span>
+        </label>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" id="cancelConfirmBtn" class="btn btn-secondary">Vazgeç ve Düzenle</button>
+        <button type="submit" id="finalizeConfirmBtn" class="btn btn-primary" disabled>Onayı Tamamla ve Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="security.js" defer></script>
+  <script src="guides.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
